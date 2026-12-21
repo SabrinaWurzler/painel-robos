@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão à vista · Robôs de contestação</title>
+<link rel="icon" href="https://designsystem.novapromotora.com/logo/nova-o.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<form id="login" class="glass" hidden>
+  <img class="logo" alt="Nova Promotora">
+  <h1 style="margin:0;font-size:1.3rem">Robôs de contestação</h1>
+  <p class="hora" style="margin:4px 0 0">Entre com o mesmo e-mail e senha do Gestão à vista.</p>
+  <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required>
+  <div class="erro" id="lerro"></div>
+  <button class="prim" type="submit" style="width:100%;justify-content:center;margin-top:8px"><i data-lucide="log-in"></i> Entrar</button>
+</form>
+
+<main id="app" class="wrap" hidden>
+  <header class="top glass">
+    <div class="marca"><img class="logo" alt="Nova Promotora"><div><small>Contestação · e-mail → Storm</small><h1>Gestão à vista dos robôs</h1></div></div>
+    <div class="ctrl">
+      <span class="hora" id="hora">—</span>
+      <button id="bt-tema" title="Tema claro/escuro" aria-label="Trocar tema"><i data-lucide="sun-moon"></i></button>
+      <button id="bt-a" title="Tamanho do texto" aria-label="Tamanho do texto">A</button>
+      <button id="bt-sair" title="Sair"><i data-lucide="log-out"></i> Sair</button>
+    </div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <section class="glass"><h2>Robôs</h2><div class="cards" id="cards"></div></section>
+  <section class="glass">
+    <h2>Erros e pendências de hoje <small>(última situação de cada ADE)</small></h2>
+    <div class="scroll"><table class="stack" id="pend"><thead><tr><th>Hora</th><th>Robô</th><th>ADE</th><th>Cliente</th><th>Situação</th><th>O que aconteceu</th></tr></thead><tbody></tbody></table></div>
+    <p class="nota">Atualiza sozinho a cada 1 minuto. "Régua em branco" = contestação cadastrada na Storm sem régua: preencher à mão. Nome do cliente abreviado por privacidade.</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+</body>
+</html>
